@@ -1,8 +1,8 @@
 {
-  "name": "Khai - Quản lý Tài chính Cá nhân",
-  "short_name": "Khai Finance",
-  "description": "Ứng dụng quản lý tài chính cá nhân Khai Finance.",
-  "id": "/?khai-finance",
+  "name": "Finance - Quản lý Tài chính Cá nhân",
+  "short_name": "Finance",
+  "description": "Ứng dụng quản lý tài chính cá nhân.",
+  "id": "/?finance",
   "lang": "vi",
   "dir": "ltr",
   "start_url": "./index.html",

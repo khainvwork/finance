@@ -1,5 +1,5 @@
-/* Khai Finance – service worker (offline + installable PWA) */
-const CACHE = 'khai-finance-v1';
+/* Finance – service worker (offline + installable PWA) */
+const CACHE = 'finance-v1';
 const ASSETS = [
   './',
   './index.html',
