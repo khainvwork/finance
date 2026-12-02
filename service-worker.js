@@ -1,9 +1,12 @@
 /* Finance – service worker (offline + installable PWA) */
-const CACHE = 'finance-v1';
+const CACHE = 'finance-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './libs/tailwind.js',
+  './libs/chart.umd.min.js',
+  './libs/fonts/inter.css',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -16,6 +19,17 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE)
       .then((cache) => cache.addAll(ASSETS))
       .then(() => self.skipWaiting())
+  );
+});
+
+// Nhấn vào thông báo nhắc nhở -> mở / focus ứng dụng
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cls) => {
+      for (const c of cls) { if ('focus' in c) return c.focus(); }
+      if (self.clients.openWindow) return self.clients.openWindow('./index.html');
+    })
   );
 });
 

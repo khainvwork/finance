@@ -1063,15 +1063,13 @@ window.print = function() { AndroidAPI.printPage(); };
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <title>Finance - Quản lý Tài chính Cá nhân</title>
+    <title>Quản lý Tài chính Cá nhân</title>
 
     <!-- Google Font: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="libs/fonts/inter.css">
 
-    <!-- Tailwind CSS v3 CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS v3 (local, offline) -->
+    <script src="libs/tailwind.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -1089,8 +1087,8 @@ window.print = function() { AndroidAPI.printPage(); };
         }
     </script>
 
-    <!-- Chart.js 4.4.1 -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Chart.js 4.4.1 (local, offline) -->
+    <script src="libs/chart.umd.min.js"></script>
 
     <style>
         * {
@@ -1301,9 +1299,8 @@ window.print = function() { AndroidAPI.printPage(); };
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <span class="text-[15px] font-black tracking-tight text-slate-900 dark:text-white truncate">Finance</span>
-                        <span class="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-blue-500/15 text-[#0381fe] shrink-0">ONE UI</span>
                     </div>
-                    <p id="header-subtitle" class="text-[10px] font-medium text-slate-400 truncate">Personal Finance</p>
+                    <p id="header-subtitle" class="text-[10px] font-medium text-slate-400 truncate">Quản lý thu chi</p>
                 </div>
             </div>
 
@@ -1329,7 +1326,7 @@ window.print = function() { AndroidAPI.printPage(); };
                 <!-- Hero Card: Tài sản Ròng -->
                 <div class="bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#0381fe] dark:from-[#14161f] dark:via-[#182238] dark:to-[#0265c9] rounded-[26px] p-5 text-white shadow-xl shadow-blue-900/15 relative overflow-hidden border border-white/10">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Tài sản ròng thực tế (Net Worth)</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Tổng tài sản của tôi</span>
                         <button onclick="toggleBalancePrivacy()" class="oneui-tap p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white" title="Ẩn/Hiện số dư">
                             <span id="privacy-eye-slot"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
                         </button>
@@ -1341,18 +1338,37 @@ window.print = function() { AndroidAPI.printPage(); };
                         <div onclick="openAssetsSection('assets')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAssetsSection('assets')}" aria-label="Mở tab Tài sản" class="min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wide text-emerald-300 flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
-                                <span class="truncate">Tài sản sở hữu (+)</span>
+                                <span class="truncate">Đang có</span>
                             </span>
                             <p id="ov-gross-assets" class="text-sm font-black text-white mt-0.5 truncate tabular-nums">108.6 Tr</p>
                         </div>
                         <div onclick="openAssetsSection('debt')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAssetsSection('debt')}" aria-label="Mở tab Nợ" class="min-w-0 border-l border-white/15 pl-2.5">
                             <span class="text-[10px] font-bold uppercase tracking-wide text-rose-300 flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
-                                <span class="truncate">Đang đi vay (−)</span>
+                                <span class="truncate">Đang nợ</span>
                             </span>
                             <p id="ov-total-debt" class="text-sm font-black text-rose-200 mt-0.5 truncate tabular-nums">-4.7 Tr</p>
                         </div>
                     </div>
+                </div>
+
+                <!-- Nút nhanh: ghi Chi / Thu -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="openAddTxModal('expense')" class="oneui-tap flex items-center justify-center gap-2 py-3.5 rounded-[22px] bg-rose-500 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25 active:scale-[.98]">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-base">−</span> Ghi khoản chi
+                    </button>
+                    <button onclick="openAddTxModal('income')" class="oneui-tap flex items-center justify-center gap-2 py-3.5 rounded-[22px] bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 active:scale-[.98]">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-base">+</span> Ghi khoản thu
+                    </button>
+                </div>
+
+                <!-- Nhắc nhở đến hạn (cho vay / nợ) -->
+                <div id="reminders-card" class="hidden bg-amber-50 dark:bg-amber-950/20 rounded-[26px] p-4 border border-amber-200/80 dark:border-amber-900/40 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-black text-amber-800 dark:text-amber-300 flex items-center gap-1.5"><span>🔔</span> Nhắc nhở đến hạn</h2>
+                        <button id="reminders-enable-btn" onclick="enableReminderNotifications()" class="text-[10px] font-extrabold text-amber-700 dark:text-amber-300 px-2.5 py-1 rounded-full bg-amber-500/15 shrink-0">Bật thông báo</button>
+                    </div>
+                    <div id="reminders-list" class="space-y-2"></div>
                 </div>
 
                 <!-- Thẻ Dòng Tiền Tháng Hiện Tại -->
@@ -1362,7 +1378,7 @@ window.print = function() { AndroidAPI.printPage(); };
                             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">Dòng tiền tháng này</h2>
                             <p id="ov-month-subtitle" class="text-[11px] text-slate-400 truncate">Tháng 11/2026 • Không tính chuyển quỹ</p>
                         </div>
-                        <span id="ov-save-rate-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap shrink-0">Tích lũy 0%</span>
+                        <span id="ov-save-rate-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap shrink-0">Để dành 0%</span>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2">
@@ -1371,18 +1387,18 @@ window.print = function() { AndroidAPI.printPage(); };
                             <p id="ov-month-inc" class="text-xs font-black text-slate-900 dark:text-white mt-1 truncate tabular-nums">0 ₫</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40 min-w-0">
-                            <span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 block">Chi tiêu thực</span>
+                            <span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 block">Đã chi</span>
                             <p id="ov-month-exp" class="text-xs font-black text-slate-900 dark:text-white mt-1 truncate tabular-nums">0 ₫</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40 min-w-0">
-                            <span class="text-[10px] font-bold text-[#0381fe] block">Tích lũy ròng</span>
+                            <span class="text-[10px] font-bold text-[#0381fe] block">Còn dư</span>
                             <p id="ov-month-net" class="text-xs font-black text-[#0381fe] mt-1 truncate tabular-nums">+0 ₫</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Biểu đồ tròn Cơ cấu Tài sản sở hữu -->
-                <div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800/80">
+                <!-- Biểu đồ tròn Cơ cấu Tài sản (ẩn trên trang chủ cho gọn — xem ở tab Báo cáo) -->
+                <div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800/80 hidden">
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <div class="min-w-0">
                             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">Cơ cấu Tài sản sở hữu</h2>
@@ -1479,7 +1495,6 @@ window.print = function() { AndroidAPI.printPage(); };
             <section id="view-assets" class="px-4 pt-2 space-y-4 animate-fade-in hidden">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0381fe]">Assets &amp; Liabilities</p>
                         <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white truncate">Tài sản &amp; Công nợ</h1>
                     </div>
                     <button onclick="openAssetEditorModal(null)" class="oneui-tap px-3.5 py-2 rounded-full bg-[#0381fe] text-white text-xs font-extrabold shadow-md shadow-blue-500/25 flex items-center gap-1.5 whitespace-nowrap shrink-0">
@@ -1491,12 +1506,12 @@ window.print = function() { AndroidAPI.printPage(); };
                 <!-- Tóm tắt 2 cột -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div class="bg-white dark:bg-[#17181c] rounded-[22px] p-3.5 border border-emerald-200/80 dark:border-emerald-900/40 shadow-sm min-w-0">
-                        <span class="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400 block">Tài sản sở hữu (+)</span>
+                        <span class="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400 block">Đang có</span>
                         <p id="assets-tab-gross" class="text-sm font-black text-slate-900 dark:text-white mt-1 truncate tabular-nums">+108.600.000 ₫</p>
-                        <span class="text-[10px] text-slate-400 block mt-0.5 truncate">Gồm tiền, vàng &amp; cho vay</span>
+                        <span class="text-[10px] text-slate-400 block mt-0.5 truncate">Gồm tiền, tài sản &amp; cho vay</span>
                     </div>
                     <div class="bg-white dark:bg-[#17181c] rounded-[22px] p-3.5 border border-rose-200/80 dark:border-rose-900/40 shadow-sm min-w-0">
-                        <span class="text-[10px] font-extrabold uppercase text-rose-500 block">Đang đi vay (−)</span>
+                        <span class="text-[10px] font-extrabold uppercase text-rose-500 block">Đang nợ</span>
                         <p id="assets-tab-debt" class="text-sm font-black text-rose-500 mt-1 truncate tabular-nums">-4.700.000 ₫</p>
                         <span class="text-[10px] text-slate-400 block mt-0.5 truncate">Nợ phải trả người khác</span>
                     </div>
@@ -1504,12 +1519,12 @@ window.print = function() { AndroidAPI.printPage(); };
 
                 <!-- Chuyển nhanh giữa tài sản và mục con quản lý nợ -->
                 <div class="grid grid-cols-2 gap-1.5 rounded-full bg-white dark:bg-[#17181c] p-1 border border-slate-100 dark:border-zinc-800 shadow-sm">
-                    <button id="assets-subtab-assets" onclick="setAssetsSubtab('assets')" class="py-2.5 rounded-full bg-[#0381fe] text-white text-xs font-extrabold">💼 Tài sản &amp; Vàng</button>
+                    <button id="assets-subtab-assets" onclick="setAssetsSubtab('assets')" class="py-2.5 rounded-full bg-[#0381fe] text-white text-xs font-extrabold">💼 Tài sản &amp; Cho vay</button>
                     <button id="assets-subtab-debt" onclick="setAssetsSubtab('debt')" class="py-2.5 rounded-full text-slate-500 dark:text-zinc-400 text-xs font-extrabold">🧾 Quản lý nợ</button>
                 </div>
                 <div id="assets-subview-assets" class="space-y-4">
                 <!-- Thẻ Cập Nhật Giá Vàng Thị Trường -->
-                <div id="gold-market-price-card" class="bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/5 dark:from-amber-500/15 dark:to-[#17181c] rounded-[26px] p-4 border border-amber-400/40 space-y-2.5">
+                <div id="gold-market-price-card" class="bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/5 dark:from-amber-500/15 dark:to-[#17181c] rounded-[26px] p-4 border border-amber-400/40 space-y-2.5 hidden">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-lg shrink-0">🪙</span>
@@ -1534,7 +1549,7 @@ window.print = function() { AndroidAPI.printPage(); };
                 <!-- Phần 1: Tài sản sở hữu (+) -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between px-1">
-                        <h2 class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">1. Tài sản sở hữu (+)</h2>
+                        <h2 class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tài sản của bạn</h2>
                         <button onclick="openAssetEditorModal(null, 'Tiền gửi ngân hàng')" class="text-[11px] font-extrabold text-[#0381fe]">+ Thêm tài sản</button>
                     </div>
                     <div id="assets-positive-container" class="space-y-3"><div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800 space-y-2.5">
@@ -1661,7 +1676,7 @@ window.print = function() { AndroidAPI.printPage(); };
                 <!-- Phần 2: Khoản nợ đang đi vay (-) -->
                 <div class="space-y-2.5 pt-1">
                     <div class="flex items-center justify-between px-1">
-                        <h2 class="text-xs font-black uppercase tracking-wider text-rose-500">2. Khoản nợ đang đi vay (−)</h2>
+                        <h2 class="text-xs font-black uppercase tracking-wider text-rose-500">Khoản bạn đang nợ</h2>
                         <button onclick="openAssetEditorModal(null, 'Khoản nợ đang vay')" class="text-[11px] font-extrabold text-rose-500">+ Thêm khoản vay</button>
                     </div>
                     <div id="assets-debt-container" class="space-y-3"><div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-rose-100 dark:border-rose-900/30 space-y-2">
@@ -1691,7 +1706,6 @@ window.print = function() { AndroidAPI.printPage(); };
             <section id="view-transactions" class="px-4 pt-2 space-y-4 animate-fade-in">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0381fe]">Cashflow Ledger</p>
                         <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white truncate">Sổ Thu Chi</h1>
                     </div>
 
@@ -1711,7 +1725,7 @@ window.print = function() { AndroidAPI.printPage(); };
                         <button onclick="setCashflowFilter('all')" id="cf-filter-all" class="py-2 text-[11px] font-extrabold rounded-xl bg-[#0381fe] text-white">Tất cả</button>
                         <button onclick="setCashflowFilter('expense')" id="cf-filter-expense" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400">Chi tiêu</button>
                         <button onclick="setCashflowFilter('income')" id="cf-filter-income" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400">Thu nhập</button>
-                        <button onclick="setCashflowFilter('transfer')" id="cf-filter-transfer" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400">Chuyển quỹ</button>
+                        <button onclick="setCashflowFilter('transfer')" id="cf-filter-transfer" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hidden">Chuyển quỹ</button>
                         <button onclick="setCashflowFilter('debt_payment')" id="cf-filter-debt_payment" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400">Trả nợ</button>
                         <button onclick="setCashflowFilter('loan_repayment')" id="cf-filter-loan_repayment" class="py-2 text-[11px] font-extrabold rounded-xl bg-slate-50 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400">Thu hồi</button>
                     </div>
@@ -1726,9 +1740,9 @@ window.print = function() { AndroidAPI.printPage(); };
 
                 <div class="grid grid-cols-2 gap-2">
                     <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0"><span class="text-[10px] font-bold text-slate-400 block">Tổng Thu</span><p id="cf-sum-inc" class="text-xs font-black text-emerald-500 mt-0.5 truncate tabular-nums">0 ₫</p></div>
-                    <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0"><span class="text-[10px] font-bold text-slate-400 block">Chi tiêu thực</span><p id="cf-sum-exp" class="text-xs font-black text-rose-500 mt-0.5 truncate tabular-nums">0 ₫</p></div>
+                    <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0"><span class="text-[10px] font-bold text-slate-400 block">Đã chi</span><p id="cf-sum-exp" class="text-xs font-black text-rose-500 mt-0.5 truncate tabular-nums">0 ₫</p></div>
                     <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0"><span class="text-[10px] font-bold text-slate-400 block">Đã trả nợ</span><p id="cf-sum-debt" class="text-xs font-black text-amber-600 mt-0.5 truncate tabular-nums">60 Tr</p></div>
-                    <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0"><span class="text-[10px] font-bold text-slate-400 block">Chuyển quỹ/vàng</span><p id="cf-sum-trf" class="text-xs font-black text-[#0381fe] mt-0.5 truncate tabular-nums">1.3 Tr</p></div>
+                    <div class="bg-white dark:bg-[#17181c] p-3 rounded-2xl border border-slate-100 dark:border-zinc-800/80 min-w-0 hidden"><span class="text-[10px] font-bold text-slate-400 block">Chuyển quỹ/vàng</span><p id="cf-sum-trf" class="text-xs font-black text-[#0381fe] mt-0.5 truncate tabular-nums">1.3 Tr</p></div>
                 </div>
 
                 <div id="transactions-feed-container" class="space-y-3"><div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800 space-y-1"><div class="flex items-center justify-between py-2 px-1 gap-2 border-b last:border-none border-slate-100 dark:border-zinc-800/80 cursor-pointer active:bg-slate-50 dark:active:bg-zinc-800/60 rounded-xl" role="button" tabindex="0">
@@ -1771,7 +1785,6 @@ window.print = function() { AndroidAPI.printPage(); };
             <section id="view-reports" class="px-4 pt-2 space-y-4 animate-fade-in hidden">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0381fe]">One UI Analytics</p>
                         <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white truncate">Báo cáo</h1>
                     </div>
                     <div class="flex items-center bg-white dark:bg-[#17181c] p-1 rounded-full shadow-sm border border-slate-200/80 dark:border-zinc-800 shrink-0">
@@ -1793,6 +1806,31 @@ window.print = function() { AndroidAPI.printPage(); };
 
                 <!-- PHẦN BÁO CÁO 1: DÒNG TIỀN 12 THÁNG -->
                 <div id="report-panel-cashflow" class="space-y-4">
+                    <!-- Thống kê theo Ngày / Tuần / Tháng / Năm -->
+                    <div class="bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800/80 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-sm font-black text-slate-900 dark:text-white shrink-0">Thống kê</h2>
+                            <div class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-full text-[11px] font-extrabold flex-1 max-w-[230px]">
+                                <button onclick="setStatGran('day')" id="stat-gran-day" class="py-1.5 rounded-full text-slate-500 dark:text-zinc-400">Ngày</button>
+                                <button onclick="setStatGran('week')" id="stat-gran-week" class="py-1.5 rounded-full text-slate-500 dark:text-zinc-400">Tuần</button>
+                                <button onclick="setStatGran('month')" id="stat-gran-month" class="py-1.5 rounded-full bg-[#0381fe] text-white">Tháng</button>
+                                <button onclick="setStatGran('year')" id="stat-gran-year" class="py-1.5 rounded-full text-slate-500 dark:text-zinc-400">Năm</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button onclick="shiftStatPeriod(-1)" aria-label="Kỳ trước" class="oneui-tap w-9 h-9 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 text-lg shrink-0">‹</button>
+                            <span id="stat-period-label" class="text-xs font-extrabold text-slate-900 dark:text-white text-center flex-1 truncate">—</span>
+                            <button onclick="shiftStatPeriod(1)" aria-label="Kỳ sau" class="oneui-tap w-9 h-9 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 text-lg shrink-0">›</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/30 min-w-0"><span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block">Thu</span><p id="stat-income" class="text-xs font-black text-emerald-600 dark:text-emerald-400 mt-0.5 truncate tabular-nums">0 ₫</p></div>
+                            <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/30 min-w-0"><span class="text-[10px] font-bold text-rose-500 block">Chi</span><p id="stat-expense" class="text-xs font-black text-rose-500 mt-0.5 truncate tabular-nums">0 ₫</p></div>
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 min-w-0"><span class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 block">Còn lại</span><p id="stat-net" class="text-xs font-black text-[#0381fe] mt-0.5 truncate tabular-nums">0 ₫</p></div>
+                        </div>
+                        <div id="stat-breakdown" class="space-y-1.5"></div>
+                        <p id="stat-empty" class="text-[11px] text-center text-slate-400 py-2 hidden">Không có giao dịch trong kỳ này.</p>
+                    </div>
+
                     <div class="bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#0381fe] dark:from-[#12141d] dark:via-[#182034] dark:to-[#0265c9] rounded-[26px] p-5 text-white shadow-lg shadow-blue-900/15 border border-white/10">
                         <div class="flex items-center justify-between gap-2 mb-3.5">
                             <button onclick="openMonthGridPicker('report')" class="oneui-tap flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-white border border-white/15 whitespace-nowrap">
@@ -1800,7 +1838,7 @@ window.print = function() { AndroidAPI.printPage(); };
                                 <span id="selected-month-badge">Tháng 11 / 2026</span>
                                 <svg class="w-3 h-3 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </button>
-                            <span id="rep-hero-save-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 whitespace-nowrap shrink-0">Tích lũy: 0%</span>
+                            <span id="rep-hero-save-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 whitespace-nowrap shrink-0">Để dành: 0%</span>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2 mb-3.5">
@@ -1809,11 +1847,11 @@ window.print = function() { AndroidAPI.printPage(); };
                                 <p id="rep-hero-income" class="text-xs font-black text-white truncate mt-0.5 tabular-nums">0 ₫</p>
                             </div>
                             <div class="p-2.5 rounded-2xl bg-white/10 min-w-0">
-                                <span class="text-[10px] text-rose-200 font-semibold block">Chi tiêu thực</span>
+                                <span class="text-[10px] text-rose-200 font-semibold block">Đã chi</span>
                                 <p id="rep-hero-expense" class="text-xs font-black text-white truncate mt-0.5 tabular-nums">0 ₫</p>
                             </div>
                             <div class="p-2.5 rounded-2xl bg-white/10 min-w-0">
-                                <span class="text-[10px] text-emerald-200 font-semibold block">Tích lũy ròng</span>
+                                <span class="text-[10px] text-emerald-200 font-semibold block">Còn dư</span>
                                 <p id="rep-hero-net" class="text-xs font-black text-emerald-300 truncate mt-0.5 tabular-nums">+0 ₫</p>
                             </div>
                         </div>
@@ -1907,7 +1945,7 @@ window.print = function() { AndroidAPI.printPage(); };
                                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Đà tăng trưởng Tài sản Ròng</h3>
                                 <p class="text-[11px] text-slate-400">6 tháng gần nhất (Triệu đồng)</p>
                             </div>
-                            <span class="text-[11px] font-extrabold text-emerald-500 bg-emerald-500/15 px-2.5 py-1 rounded-full">Net Worth</span>
+                            <span class="text-[11px] font-extrabold text-emerald-500 bg-emerald-500/15 px-2.5 py-1 rounded-full">Tài sản ròng</span>
                         </div>
                         <div class="h-48 w-full">
                             <canvas id="netWorthTrendChart"></canvas>
@@ -1983,10 +2021,10 @@ window.print = function() { AndroidAPI.printPage(); };
                     <button onclick="closeModalWithBack()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500">✕</button>
                 </div>
 
-                <div class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-full mb-4">
+                <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-full mb-4">
                     <button type="button" onclick="setFormTxType('expense')" id="form-type-expense" class="py-2 text-xs font-extrabold rounded-full bg-rose-500 text-white shadow-sm transition-all">Chi tiêu (-)</button>
                     <button type="button" onclick="setFormTxType('income')" id="form-type-income" class="py-2 text-xs font-extrabold rounded-full text-slate-500 dark:text-zinc-400 transition-all">Thu nhập (+)</button>
-                    <button type="button" onclick="setFormTxType('transfer')" id="form-type-transfer" class="py-2 text-xs font-extrabold rounded-full text-slate-500 dark:text-zinc-400 transition-all">Luân chuyển</button>
+                    <button type="button" onclick="setFormTxType('transfer')" id="form-type-transfer" class="py-2 text-xs font-extrabold rounded-full text-slate-500 dark:text-zinc-400 transition-all hidden">Luân chuyển</button>
                 </div>
 
                 <div class="mb-4">
@@ -2005,8 +2043,8 @@ window.print = function() { AndroidAPI.printPage(); };
                 </div>
 
                 <div id="single-account-section" class="mb-4">
-                    <label id="single-account-label" class="text-[11px] font-bold text-slate-400 block mb-1.5">Tài khoản thanh toán</label>
-                    <button type="button" onclick="openAccountPicker(formType === 'expense' ? 'expense' : 'single')" id="single-account-btn" class="oneui-tap w-full p-3 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between text-left"></button>
+                    <label id="single-account-label" class="text-[11px] font-bold text-slate-400 block mb-1.5">Chọn ví / tài khoản</label>
+                    <div id="single-account-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
                 </div>
                 <div id="income-gold-box" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-2.5">
                     <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold text-amber-700 dark:text-amber-300">🪙 Chi tiết nhận vàng</span><button type="button" onclick="fillIncomeGoldMarketPrice()" class="oneui-tap px-2.5 py-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold shadow-sm whitespace-nowrap">Lấy giá TT</button></div>
@@ -2084,7 +2122,9 @@ window.print = function() { AndroidAPI.printPage(); };
                     </div>
                 </div>
 
-                <button type="button" onclick="submitTransactionForm()" class="oneui-tap w-full py-3.5 rounded-full bg-[#0381fe] text-white font-extrabold text-sm shadow-lg shadow-blue-500/30">Lưu giao dịch</button>
+                <div class="sticky bottom-0 -mx-5 -mb-8 px-5 pt-3 pb-5 bg-white dark:bg-[#17181c] border-t border-slate-100 dark:border-zinc-800">
+                    <button type="button" onclick="submitTransactionForm()" class="oneui-tap w-full py-3.5 rounded-full bg-[#0381fe] text-white font-extrabold text-sm shadow-lg shadow-blue-500/30">Lưu giao dịch</button>
+                </div>
             </div>
         </div>
 
@@ -2200,11 +2240,15 @@ window.print = function() { AndroidAPI.printPage(); };
                         </div>
                     </div>
                 </div>
-                <div class="mb-4">
+                <div class="mb-3">
                     <label class="text-[11px] font-bold text-slate-400 block mb-1">Ghi chú</label>
                     <input type="text" id="ae-note-input" placeholder="VD: Kỳ hạn 12 tháng, ngày trả nợ..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-900 dark:text-white">
                 </div>
-                <div class="flex gap-2">
+                <div class="mb-4">
+                    <label class="text-[11px] font-bold text-slate-400 block mb-1">🔔 Ngày đến hạn <span class="font-medium text-slate-400">(tùy chọn — để nhắc nhở cho vay / nợ)</span></label>
+                    <input type="date" id="ae-duedate-input" class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-[#0381fe]">
+                </div>
+                <div class="sticky bottom-0 -mx-5 -mb-8 px-5 pt-3 pb-5 bg-white dark:bg-[#17181c] border-t border-slate-100 dark:border-zinc-800 flex gap-2">
                     <button type="button" id="ae-delete-btn" onclick="deleteEditingAsset()" class="hidden oneui-tap px-4 py-3.5 rounded-full bg-rose-500/15 text-rose-500 font-extrabold text-xs">Xóa</button>
                     <button type="button" onclick="saveAssetEditor()" class="oneui-tap flex-1 py-3.5 rounded-full bg-[#0381fe] text-white font-extrabold text-sm shadow-lg shadow-blue-500/25">Lưu thông tin</button>
                 </div>
@@ -2300,9 +2344,8 @@ window.print = function() { AndroidAPI.printPage(); };
         const ASSET_GROUPS = {
             'Tiền gửi ngân hàng':   { color: '#0381fe', isDebt: false, short: 'Tiền gửi NH', emoji: '🏦' },
             'Tiền mặt & Ví':        { color: '#06b6d4', isDebt: false, short: 'Tiền mặt/Ví', emoji: '💳' },
-            'Vàng & Kim loại quý':  { color: '#f59e0b', isDebt: false, short: 'Vàng 9999',   emoji: '🪙' },
-            'Cho vay & Công nợ':    { color: '#8b5cf6', isDebt: false, short: 'Cho vay',     emoji: '🤝' },
             'Bất động sản':         { color: '#ec4899', isDebt: false, short: 'Bất động sản',emoji: '🏢' },
+            'Cho vay & Công nợ':    { color: '#8b5cf6', isDebt: false, short: 'Cho vay',     emoji: '🤝' },
             'Khoản nợ đang vay':    { color: '#ef4444', isDebt: true,  short: 'Đang vay nợ', emoji: '🧾' }
         };
 
@@ -2335,13 +2378,14 @@ window.print = function() { AndroidAPI.printPage(); };
         const CUSTOM_EMOJIS = ['☕', '🧋', '🎮', '📚', '🏋️', '🐶', '🎁', '✈️', '🏠', '👶', '💄', '🔧', '📱', '🎵', '🏥', '💰'];
         const CUSTOM_PALETTE = ['#0ea5e9', '#14b8a6', '#8b5cf6', '#f43f5e', '#eab308', '#ec4899', '#6366f1', '#10b981'];
 
-        const STORAGE_KEY = 's22_sfinance_fixed_v8';
+        const STORAGE_KEY = 's22_sfinance_fixed_v9';
         const THEME_KEY = 's22_sfinance_theme';
 
         let appState = { assets: [], transactions: [], customCategories: [], goldMarketPricePerChi: 8650000 };
         let hideBalances = false, currentTab = 'overview', tabHistoryStack = [], activeModalIds = [], pendingConfirmCallback = null;
         let cashflowFilter = 'all', cashflowDateFrom = '', cashflowDateTo = '', cashflowDateFilterInitialized = false, cfYear = 2026, cfMonth = 11;
         let reportSection = 'cashflow', reportYear = 2026, reportSelectedMonth = 11, reportType = 'expense';
+        let statGran = 'month', statAnchor = new Date().toISOString().slice(0, 10);
         let formType = 'expense', selectedCategory = 'Ăn uống', selectedSingleAccountId = 'a2', selectedFromAccountId = 'a2', selectedToAccountId = 'a1';
         let accountPickerTarget = 'single', isCreatingNewTransferTarget = false, newTransferTargetGroup = 'Vàng & Kim loại quý';
         let selectedAssetGroupForForm = 'Tiền gửi ngân hàng', selectedCustomEmoji = '☕', monthPickerContext = 'report', monthPickerTempYear = 2026;
@@ -2785,15 +2829,13 @@ window.print = function() { AndroidAPI.printPage(); };
                 assets: [
                     { id: 'a1', group: 'Tiền gửi ngân hàng', name: 'Sổ tiết kiệm Techcombank', value: 185000000, note: 'Quỹ dự phòng 6 tháng' },
                     { id: 'a2', group: 'Tiền mặt & Ví', name: 'Tài khoản thanh toán VCB', value: 38500000, note: 'Chi tiêu hàng ngày' },
-                    { id: 'a3', group: 'Vàng & Kim loại quý', name: 'Vàng nhẫn 9999 PNJ', goldChi: 12, goldBuyPrice: 8300000, value: 12 * 8650000, note: 'Tích lũy dài hạn' },
-                    { id: 'a4', group: 'Cho vay & Công nợ', name: 'Cho anh Tuấn vay', value: 25000000, note: 'Hẹn trả tháng 12' },
-                    { id: 'a5', group: 'Khoản nợ đang vay', name: 'Vay trả góp xe', value: 45000000, note: 'Trả góp 0% lãi suất' }
+                    { id: 'a4', group: 'Cho vay & Công nợ', name: 'Cho anh Tuấn vay', value: 25000000, note: 'Hẹn trả cuối năm', dueDate: '2026-12-08' },
+                    { id: 'a5', group: 'Khoản nợ đang vay', name: 'Vay trả góp xe', value: 45000000, note: 'Trả góp hàng tháng', dueDate: '2026-11-28' }
                 ],
                 transactions: [
                     { id: 't1', type: 'income', amount: 32000000, category: 'Lương', date: '2026-11-05', note: 'Lương tháng 11', accountId: 'a2' },
                     { id: 't2', type: 'expense', amount: 1450000, category: 'Ăn uống', date: '2026-11-12', note: 'Đi siêu thị cuối tuần', accountId: 'a2' },
                     { id: 't3', type: 'expense', amount: 850000, category: 'Hóa đơn', date: '2026-11-14', note: 'Tiền điện nước & Internet', accountId: 'a2' },
-                    { id: 't4', type: 'transfer', amount: 17300000, category: 'Luân chuyển', date: '2026-11-10', note: 'Mua thêm 2 chỉ vàng', fromAccountId: 'a2', toAccountId: 'a3', goldChiDelta: 2, goldUnitPrice: 8650000 },
                     { id: 't5', type: 'income', amount: 30000000, category: 'Lương', date: '2026-10-05', note: 'Lương tháng 10', accountId: 'a2' },
                     { id: 't6', type: 'expense', amount: 9200000, category: 'Mua sắm', date: '2026-10-18', note: 'Mua đồ gia dụng', accountId: 'a2' },
                     { id: 't7', type: 'income', amount: 31000000, category: 'Lương', date: '2026-09-05', note: 'Lương tháng 9', accountId: 'a2' },
@@ -2911,6 +2953,7 @@ window.print = function() { AndroidAPI.printPage(); };
 
             document.getElementById('ae-name-input').value = existing ? existing.name : '';
             document.getElementById('ae-note-input').value = existing ? (existing.note || '') : '';
+            document.getElementById('ae-duedate-input').value = existing ? (existing.dueDate || '') : '';
             document.getElementById('ae-delete-btn').classList.toggle('hidden', !existing);
 
             renderAssetGroupPills();
@@ -2972,6 +3015,7 @@ window.print = function() { AndroidAPI.printPage(); };
             const id = document.getElementById('ae-asset-id').value;
             const name = document.getElementById('ae-name-input').value.trim();
             const note = document.getElementById('ae-note-input').value.trim();
+            const dueDate = document.getElementById('ae-duedate-input').value || '';
             const isGold = selectedAssetGroupForForm === 'Vàng & Kim loại quý';
 
             if (!name) return showToast('Vui lòng nhập tên khoản mục');
@@ -2980,7 +3024,8 @@ window.print = function() { AndroidAPI.printPage(); };
                 id: id || ('ast_' + Date.now()),
                 group: selectedAssetGroupForForm,
                 name,
-                note
+                note,
+                dueDate
             };
 
             if (isGold) {
@@ -3153,13 +3198,14 @@ window.print = function() { AndroidAPI.printPage(); };
 
         /* ================= TAB 1: OVERVIEW RENDER ================= */
         function renderOverviewTab() {
+            renderReminders();
             const metrics = getAssetMetrics();
             document.getElementById('ov-net-worth').textContent = formatVND(metrics.netWorth);
             document.getElementById('ov-gross-assets').textContent = formatCompactVND(metrics.grossAssets);
             document.getElementById('ov-total-debt').textContent = metrics.totalDebt > 0 ? '-' + formatCompactVND(metrics.totalDebt) : '0 ₫';
 
             const curPrefix = `${cfYear}-${String(cfMonth).padStart(2, '0')}`;
-            document.getElementById('ov-month-subtitle').textContent = `Tháng ${cfMonth}/${cfYear} • Không tính chuyển quỹ`;
+            document.getElementById('ov-month-subtitle').textContent = `Thu & chi trong tháng ${cfMonth}/${cfYear}`;
             let mInc = 0, mExp = 0;
             appState.transactions.filter(t => t.date.startsWith(curPrefix)).forEach(t => {
                 if (t.type === 'income') mInc += Number(t.amount) || 0;
@@ -3169,7 +3215,7 @@ window.print = function() { AndroidAPI.printPage(); };
             document.getElementById('ov-month-exp').textContent = formatCompactVND(mExp);
             const netCf = mInc - mExp;
             document.getElementById('ov-month-net').textContent = (netCf >= 0 ? '+' : '') + formatCompactVND(netCf);
-            document.getElementById('ov-save-rate-badge').textContent = `Tích lũy ${mInc > 0 ? Math.max(0, Math.round((netCf / mInc) * 100)) : 0}%`;
+            document.getElementById('ov-save-rate-badge').textContent = `Để dành ${mInc > 0 ? Math.max(0, Math.round((netCf / mInc) * 100)) : 0}%`;
 
             // Render Donut Chart & Legend
             const activeGroups = Object.entries(metrics.byGroup).filter(([, v]) => v > 0);
@@ -3327,7 +3373,7 @@ window.print = function() { AndroidAPI.printPage(); };
         /* ================= TAB 3: TRANSACTIONS RENDER & FILTER ================= */
         function setCashflowFilter(filter) {
             cashflowFilter = filter;
-            ['all', 'expense', 'income', 'transfer', 'debt_payment', 'loan_repayment'].forEach(f => {
+            ['all', 'expense', 'income', 'debt_payment', 'loan_repayment'].forEach(f => {
                 const btn = document.getElementById(`cf-filter-${f}`);
                 btn.className = f === filter
                     ? 'py-2 text-[11px] font-extrabold rounded-xl bg-[#0381fe] text-white'
@@ -3344,20 +3390,13 @@ window.print = function() { AndroidAPI.printPage(); };
         }
         function clearCashflowFilters() {
             cashflowFilter = 'all';
-            const today = new Date();
-            const start = new Date(today); start.setDate(start.getDate() - 2);
-            cashflowDateFrom = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
-            cashflowDateTo = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            cashflowDateFrom = '';
+            cashflowDateTo = '';
             renderTransactionsTab();
         }
 
         function renderTransactionsTab() {
-            if (!cashflowDateFilterInitialized) {
-                const today = new Date();
-                const todayISO = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-                if (!cashflowDateFrom && !cashflowDateTo) { const start = new Date(today); start.setDate(start.getDate() - 2); cashflowDateFrom = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`; cashflowDateTo = todayISO; }
-                cashflowDateFilterInitialized = true;
-            }
+            cashflowDateFilterInitialized = true;
             document.getElementById('cf-month-pill-label').textContent = cfMonth === 'all' ? `Cả năm ${cfYear}` : `Tháng ${cfMonth}/${cfYear}`;
 
             const periodTxs = appState.transactions.filter(t =>
@@ -3387,14 +3426,31 @@ window.print = function() { AndroidAPI.printPage(); };
             feed.innerHTML = '';
 
             if (filtered.length === 0) {
-                feed.innerHTML = `<div class="bg-white dark:bg-[#17181c] rounded-[26px] p-8 text-center text-xs text-slate-400 border border-slate-100 dark:border-zinc-800">Không có giao dịch nào trong kỳ này</div>`;
+                feed.innerHTML = `<div class="bg-white dark:bg-[#17181c] rounded-[26px] p-8 text-center text-xs text-slate-400 border border-slate-100 dark:border-zinc-800">Chưa có giao dịch nào trong kỳ này</div>`;
                 return;
             }
 
-            const card = document.createElement('div');
-            card.className = 'bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800 space-y-1';
-            filtered.forEach(tx => card.appendChild(createTxRowElement(tx, true)));
-            feed.appendChild(card);
+            // Nhóm giao dịch theo ngày (mới nhất lên trên), kèm tổng thu/chi của ngày.
+            const byDate = {};
+            filtered.forEach(tx => { (byDate[tx.date] = byDate[tx.date] || []).push(tx); });
+            Object.keys(byDate).sort().reverse().forEach(date => {
+                const dayTxs = byDate[date];
+                let dayInc = 0, dayExp = 0;
+                dayTxs.forEach(t => {
+                    const a = Number(t.amount) || 0;
+                    if (t.type === 'income') dayInc += a;
+                    else if (t.type === 'expense') dayExp += a;
+                });
+                const dayNet = dayInc - dayExp;
+                const group = document.createElement('div');
+                group.className = 'bg-white dark:bg-[#17181c] rounded-[26px] p-4 shadow-sm border border-slate-100 dark:border-zinc-800 space-y-1';
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between pb-2 mb-1 border-b border-slate-100 dark:border-zinc-800';
+                header.innerHTML = `<span class="text-[11px] font-black text-slate-700 dark:text-zinc-200">${formatDisplayDate(date)}</span><span class="text-[11px] font-extrabold tabular-nums ${dayNet >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${dayNet >= 0 ? '+' : ''}${formatCompactVND(dayNet)}</span>`;
+                group.appendChild(header);
+                dayTxs.forEach(tx => group.appendChild(createTxRowElement(tx, true)));
+                feed.appendChild(group);
+            });
         }
 
         function openTransactionDetail(txId) {
@@ -3623,7 +3679,7 @@ window.print = function() { AndroidAPI.printPage(); };
         }
 
         /* ================= ADD TRANSACTION MODAL & FULL LOGIC ================= */
-        function openAddTxModal() {
+        function openAddTxModal(type = 'expense') {
             document.getElementById('tx-amount-input').value = '';
             document.getElementById('tx-note-input').value = '';
             document.getElementById('tx-transfer-gold-chi').value = '';
@@ -3645,8 +3701,9 @@ window.print = function() { AndroidAPI.printPage(); };
 
             isCreatingNewTransferTarget = false;
             document.getElementById('transfer-new-target-box').classList.add('hidden');
-            setFormTxType('expense');
+            setFormTxType(type === 'income' ? 'income' : 'expense');
             openModalLayer('add-tx-modal');
+            setTimeout(() => { const el = document.getElementById('tx-amount-input'); if (el) el.focus(); }, 200);
         }
 
         function setFormTxType(type) {
@@ -3656,7 +3713,7 @@ window.print = function() { AndroidAPI.printPage(); };
                 income: 'py-2 text-xs font-extrabold rounded-full bg-emerald-500 text-white shadow-sm transition-all',
                 transfer: 'py-2 text-xs font-extrabold rounded-full bg-[#0381fe] text-white shadow-sm transition-all'
             };
-            ['expense', 'income', 'transfer'].forEach(k => {
+            ['expense', 'income'].forEach(k => {
                 document.getElementById(`form-type-${k}`).className = k === type
                     ? styles[k]
                     : 'py-2 text-xs font-extrabold rounded-full text-slate-500 dark:text-zinc-400 transition-all';
@@ -3752,23 +3809,27 @@ window.print = function() { AndroidAPI.printPage(); };
         }
 
         function updateAccountButtonsUI() {
-            const acc = appState.assets.find(a => a.id === selectedSingleAccountId && (formType === 'expense' ? isWalletAccount(a) : (isCashAccount(a) || (formType === 'income' && isGoldAccount(a)))));
-            const btn = document.getElementById('single-account-btn');
-            if (!acc) {
-                btn.innerHTML = `<span class="text-xs font-bold text-rose-500">Chưa có tài khoản — Bấm để chọn hoặc tạo</span>`;
+            const container = document.getElementById('single-account-chips');
+            if (!container) return;
+            const eligible = appState.assets.filter(a => formType === 'expense' ? isWalletAccount(a) : (isCashAccount(a) || (formType === 'income' && isGoldAccount(a))));
+            if (eligible.length && !eligible.some(a => a.id === selectedSingleAccountId)) selectedSingleAccountId = eligible[0].id;
+            container.innerHTML = '';
+            if (eligible.length === 0) {
+                container.innerHTML = `<span class="text-xs font-bold text-rose-500 py-2">Chưa có ví — hãy tạo ở tab Tài sản.</span>`;
                 return;
             }
-            const gInfo = ASSET_GROUPS[acc.group] || { emoji: '💳' };
-            btn.innerHTML = `
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-base">${gInfo.emoji}</span>
-                    <div class="min-w-0">
-                        <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${acc.name}</p>
-                        <p class="text-[10px] text-slate-400">Số dư: ${formatVND(getAssetCurrentValue(acc))}</p>
-                    </div>
-                </div>
-                <span class="text-[11px] font-extrabold text-[#0381fe] shrink-0">Đổi</span>
-            `;
+            eligible.forEach(acc => {
+                const gInfo = ASSET_GROUPS[acc.group] || { emoji: '💳' };
+                const active = acc.id === selectedSingleAccountId;
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = active
+                    ? 'oneui-tap shrink-0 px-3.5 py-2.5 rounded-2xl bg-[#0381fe] text-white border-2 border-[#0381fe] text-left'
+                    : 'oneui-tap shrink-0 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-2 border-transparent text-left';
+                chip.innerHTML = `<p class="text-xs font-extrabold truncate max-w-[150px]">${gInfo.emoji} ${acc.name}</p><p class="text-[10px] ${active ? 'text-white/80' : 'text-slate-400'} truncate">${formatCompactVND(getAssetCurrentValue(acc))}</p>`;
+                chip.onclick = () => { selectedSingleAccountId = acc.id; updateAccountButtonsUI(); updateIncomeGoldBox(); };
+                container.appendChild(chip);
+            });
         }
 
         function updateTransferButtonsAndGoldBox() {
@@ -4203,7 +4264,171 @@ window.print = function() { AndroidAPI.printPage(); };
             renderReportsTab();
         }
 
+        function statIso(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getStatRange(gran, anchorISO) {
+            const d = new Date(anchorISO + 'T00:00:00');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            if (gran === 'day') {
+                return { from: anchorISO, to: anchorISO, label: `Ngày ${dd}/${mm}/${d.getFullYear()}` };
+            }
+            if (gran === 'week') {
+                const dow = (d.getDay() + 6) % 7; // Thứ 2 = 0
+                const start = new Date(d); start.setDate(d.getDate() - dow);
+                const end = new Date(start); end.setDate(start.getDate() + 6);
+                const s = `${String(start.getDate()).padStart(2, '0')}/${String(start.getMonth() + 1).padStart(2, '0')}`;
+                const e = `${String(end.getDate()).padStart(2, '0')}/${String(end.getMonth() + 1).padStart(2, '0')}`;
+                return { from: statIso(start), to: statIso(end), label: `Tuần ${s} – ${e}` };
+            }
+            if (gran === 'year') {
+                const y = d.getFullYear();
+                return { from: `${y}-01-01`, to: `${y}-12-31`, label: `Năm ${y}` };
+            }
+            const y = d.getFullYear(), m = d.getMonth();
+            const end = new Date(y, m + 1, 0);
+            return { from: statIso(new Date(y, m, 1)), to: statIso(end), label: `Tháng ${mm}/${y}` };
+        }
+
+        function setStatGran(g) {
+            statGran = g;
+            ['day', 'week', 'month', 'year'].forEach(k => {
+                const btn = document.getElementById('stat-gran-' + k);
+                if (btn) btn.className = k === g
+                    ? 'py-1.5 rounded-full bg-[#0381fe] text-white'
+                    : 'py-1.5 rounded-full text-slate-500 dark:text-zinc-400';
+            });
+            renderStatPanel();
+        }
+
+        function shiftStatPeriod(dir) {
+            const d = new Date(statAnchor + 'T00:00:00');
+            if (statGran === 'day') d.setDate(d.getDate() + dir);
+            else if (statGran === 'week') d.setDate(d.getDate() + dir * 7);
+            else if (statGran === 'year') d.setFullYear(d.getFullYear() + dir);
+            else d.setMonth(d.getMonth() + dir);
+            statAnchor = statIso(d);
+            renderStatPanel();
+        }
+
+        function renderStatPanel() {
+            const label = document.getElementById('stat-period-label');
+            if (!label) return;
+            const range = getStatRange(statGran, statAnchor);
+            label.textContent = range.label;
+            const txs = appState.transactions.filter(t => t.date >= range.from && t.date <= range.to);
+            let inc = 0, exp = 0;
+            const catMap = {};
+            txs.forEach(t => {
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'income') inc += amt;
+                else if (t.type === 'expense') { exp += amt; catMap[t.category] = (catMap[t.category] || 0) + amt; }
+            });
+            document.getElementById('stat-income').textContent = formatCompactVND(inc);
+            document.getElementById('stat-expense').textContent = formatCompactVND(exp);
+            const net = inc - exp;
+            document.getElementById('stat-net').textContent = (net >= 0 ? '+' : '') + formatCompactVND(net);
+
+            const list = document.getElementById('stat-breakdown');
+            const empty = document.getElementById('stat-empty');
+            list.innerHTML = '';
+            if (txs.length === 0) { empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+            if (cats.length) {
+                const head = document.createElement('p');
+                head.className = 'text-[10px] font-bold uppercase tracking-wide text-slate-400 pt-1';
+                head.textContent = 'Chi tiêu theo hạng mục';
+                list.appendChild(head);
+            }
+            cats.forEach(([name, amt]) => {
+                const meta = getCategoryMeta(name);
+                const pct = exp > 0 ? Math.round(amt / exp * 100) : 0;
+                const row = document.createElement('div');
+                row.className = 'space-y-0.5';
+                row.innerHTML = `<div class="flex items-center justify-between text-[11px] mb-0.5"><span class="flex items-center gap-1.5 truncate font-bold"><span>${meta.emoji || '•'}</span><span class="truncate">${name}</span></span><span class="font-extrabold tabular-nums ml-1 shrink-0">${formatCompactVND(amt)} · ${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${meta.color}"></div></div>`;
+                list.appendChild(row);
+            });
+        }
+
+        function daysUntil(dateISO) {
+            const today = new Date(statIso(new Date()) + 'T00:00:00');
+            const target = new Date(dateISO + 'T00:00:00');
+            return Math.round((target - today) / 86400000);
+        }
+
+        function getDueReminders(windowDays = 14) {
+            const items = [];
+            appState.assets.forEach(a => {
+                if (!a.dueDate) return;
+                const isDebt = ASSET_GROUPS[a.group] && ASSET_GROUPS[a.group].isDebt;
+                const isLoan = a.group === 'Cho vay & Công nợ';
+                if (!isDebt && !isLoan) return;
+                const d = daysUntil(a.dueDate);
+                if (d > windowDays) return;
+                items.push({ asset: a, days: d, kind: isDebt ? 'debt' : 'loan' });
+            });
+            items.sort((x, y) => x.days - y.days);
+            return items;
+        }
+
+        function renderReminders() {
+            const card = document.getElementById('reminders-card');
+            const list = document.getElementById('reminders-list');
+            if (!card || !list) return;
+            const enableBtn = document.getElementById('reminders-enable-btn');
+            if (enableBtn) enableBtn.classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
+
+            const items = getDueReminders(14);
+            if (items.length === 0) { card.classList.add('hidden'); list.innerHTML = ''; return; }
+            card.classList.remove('hidden');
+            list.innerHTML = '';
+            items.forEach(({ asset, days, kind }) => {
+                let timeLabel, timeClass;
+                if (days < 0) { timeLabel = `Quá hạn ${Math.abs(days)} ngày`; timeClass = 'text-rose-600 dark:text-rose-400'; }
+                else if (days === 0) { timeLabel = 'Đến hạn hôm nay'; timeClass = 'text-rose-600 dark:text-rose-400'; }
+                else { timeLabel = `Còn ${days} ngày`; timeClass = days <= 3 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-zinc-400'; }
+                const action = kind === 'debt' ? 'Cần trả' : 'Cần thu';
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/70 dark:bg-zinc-900/50 cursor-pointer';
+                row.setAttribute('onclick', "switchTab('assets')");
+                row.innerHTML = `<div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${kind === 'debt' ? '🧾' : '🤝'} ${asset.name}</p><p class="text-[10px] text-slate-500 dark:text-zinc-400 truncate">${action} ${formatCompactVND(getAssetCurrentValue(asset))} • hạn ${formatDisplayDate(asset.dueDate)}</p></div><span class="text-[10px] font-extrabold ${timeClass} shrink-0 text-right">${timeLabel}</span>`;
+                list.appendChild(row);
+            });
+            maybeNotifyReminders(items);
+        }
+
+        function enableReminderNotifications() {
+            if (!('Notification' in window)) return showToast('Trình duyệt không hỗ trợ thông báo');
+            Notification.requestPermission().then(p => {
+                if (p === 'granted') { showToast('Đã bật thông báo nhắc nhở'); _remindersNotified = false; renderReminders(); }
+                else showToast('Bạn chưa cho phép thông báo');
+            }).catch(() => {});
+        }
+
+        let _remindersNotified = false;
+        function maybeNotifyReminders(items) {
+            if (_remindersNotified) return;
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const due = items.filter(i => i.days <= 3);
+            if (due.length === 0) return;
+            _remindersNotified = true;
+            const title = `🔔 ${due.length} khoản sắp/đã đến hạn`;
+            const body = due.slice(0, 3).map(i => `${i.kind === 'debt' ? 'Trả' : 'Thu'} ${i.asset.name} (${i.days < 0 ? 'quá hạn' : i.days === 0 ? 'hôm nay' : 'còn ' + i.days + ' ngày'})`).join('\n');
+            const opts = { body, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'khai-reminders' };
+            try {
+                if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+                    navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => { new Notification(title, opts); });
+                } else {
+                    new Notification(title, opts);
+                }
+            } catch (_) {}
+        }
+
         function renderReportsTab() {
+            renderStatPanel();
             if (reportSection === 'wealth') {
                 renderWealthReport();
                 return;
@@ -4226,7 +4451,7 @@ window.print = function() { AndroidAPI.printPage(); };
             document.getElementById('rep-hero-income').textContent = formatCompactVND(inc);
             document.getElementById('rep-hero-expense').textContent = formatCompactVND(exp);
             document.getElementById('rep-hero-net').textContent = (net >= 0 ? '+' : '') + formatCompactVND(net);
-            document.getElementById('rep-hero-save-badge').textContent = `Tích lũy: ${saveRate}%`;
+            document.getElementById('rep-hero-save-badge').textContent = `Để dành: ${saveRate}%`;
             document.getElementById('rep-hero-ratio-text').textContent = `${expRatio}%`;
             document.getElementById('rep-hero-ratio-bar').style.width = `${expRatio}%`;
 
@@ -4522,11 +4747,12 @@ window.print = function() { AndroidAPI.printPage(); };
             initTheme();
             updatePrivacyEyeIcon();
             loadState();
+            const txDates = appState.transactions.map(t => t.date).filter(Boolean).sort();
+            if (txDates.length) statAnchor = txDates[txDates.length - 1];
             switchTab('overview', true);
             setAssetsSubtab('assets');
-            document.getElementById('app-lock-screen').classList.remove('hidden');
-            if (updateLockScreenState()) startLockCountdown();
-            else document.getElementById('app-lock-password').focus();
+            // Màn hình khóa đã gỡ bỏ — dùng cá nhân nên mở thẳng vào ứng dụng.
+            document.documentElement.classList.add('app-unlocked');
         });
     </script>
 
